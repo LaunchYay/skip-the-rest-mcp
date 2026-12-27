@@ -1,0 +1,11 @@
+{
+  "name": "skip-the-rest",
+  "displayName": "Skip The Rest",
+  "version": "1.0.0",
+  "description": "Find software for small teams and what it costs for your headcount, with the source of each price.",
+  "author": { "name": "Skip The Rest", "url": "https://skiptherest.com/" },
+  "homepage": "https://skiptherest.com/api",
+  "repository": "https://github.com/LaunchYay/skip-the-rest-mcp",
+  "license": "MIT",
+  "keywords": ["software comparison", "pricing", "small teams", "business software", "mcp"]
+}

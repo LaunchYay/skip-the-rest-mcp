@@ -1,0 +1,12 @@
+{
+  "name": "skip-the-rest",
+  "description": "The plugin of Skip The Rest: a skill and an MCP server that find software for small teams and what it costs.",
+  "owner": { "name": "Skip The Rest", "url": "https://skiptherest.com/" },
+  "plugins": [
+    {
+      "name": "skip-the-rest",
+      "source": "./",
+      "description": "Find software for small teams and what it costs for your headcount, with the source of each price."
+    }
+  ]
+}
