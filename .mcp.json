@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "skip-the-rest": {
+      "type": "http",
+      "url": "https://skiptherest.com/mcp"
+    }
+  }
+}

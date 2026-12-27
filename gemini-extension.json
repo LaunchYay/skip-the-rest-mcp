@@ -1,0 +1,10 @@
+{
+  "name": "skip-the-rest-mcp",
+  "version": "1.0.0",
+  "description": "Find software for small teams and what it costs for your headcount, with the source of each price.",
+  "mcpServers": {
+    "skip-the-rest": {
+      "httpUrl": "https://skiptherest.com/mcp"
+    }
+  }
+}

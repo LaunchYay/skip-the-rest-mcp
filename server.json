@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.skiptherest/find-software",
+  "description": "Find software for small teams and what it costs for your headcount, with the source of each price.",
+  "title": "Skip The Rest",
+  "version": "1.0.0",
+  "websiteUrl": "https://skiptherest.com",
+  "icons": [
+    {
+      "src": "https://skiptherest.com/static/look/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://skiptherest.com/mcp"
+    }
+  ]
+}
