@@ -10,7 +10,7 @@ metadata:
 
 # Find software for a small team
 
-Prices for software go out of date quickly, and most pages give a price per person or per month, not the sum for a team. This skill asks the free API of Skip The Rest, which reads the makers' own pricing pages and works out the sum. The skill is made by Skip The Rest itself.
+Prices for software go out of date quickly, and most pages give a price per person or per month, not the sum for a team. This skill asks the free API of [Skip The Rest](https://skiptherest.com/), which reads the makers' own pricing pages and works out the sum. The skill is made by Skip The Rest itself.
 
 ## What it covers
 
@@ -81,4 +81,4 @@ The answer has `answer` (the pick in one line) and `first` (the tools that fit b
 
 Up to 120 questions a minute. This skill only reads: it signs up for nothing, buys nothing and sends nothing about the person except the words of the question. Leave names, addresses and other private details out of `words`.
 
-The same answers are there as an MCP server, for assistants that take one: https://skiptherest.com/mcp
+The whole API is described at https://skiptherest.com/api. The same answers are there as an MCP server, for assistants that take one: https://skiptherest.com/mcp
