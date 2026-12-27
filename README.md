@@ -20,6 +20,13 @@ This repository holds the description of the server and the settings to add it. 
 claude mcp add --transport http skip-the-rest https://skiptherest.com/mcp
 ```
 
+or as a plugin, which brings the server and the skill below:
+
+```sh
+claude plugin marketplace add LaunchYay/skip-the-rest-mcp
+claude plugin install skip-the-rest@skip-the-rest
+```
+
 **Gemini CLI**
 
 ```sh
@@ -71,6 +78,14 @@ gemini mcp add --transport http skip-the-rest https://skiptherest.com/mcp
 ```
 
 Any other client that takes a remote server by its address works the same way.
+
+## The skill
+
+[`skills/find-team-software`](skills/find-team-software/SKILL.md) is an Agent Skill for assistants that read `SKILL.md`. It shows when to ask Skip The Rest, how to ask over plain HTTP, and how to give the answer with its source and day. It needs no server settings.
+
+```sh
+npx skills add LaunchYay/skip-the-rest-mcp
+```
 
 ## What you can ask
 
