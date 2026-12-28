@@ -16,4 +16,4 @@ This is a remote MCP server. There is nothing to clone, build or start, and it n
 }
 ```
 
-3. Check it: the server lists nine tools, among them `find`, `cost` and `compare`. Ask `kinds` without arguments to see what is covered.
+3. Check it: the server lists five tools, among them `find_software`, `get_software_cost` and `compare_software`. Call `list_software_kinds` without arguments to see what is covered.

@@ -92,21 +92,18 @@ npx skills add LaunchYay/skip-the-rest-mcp
 - "Which booking tool fits a salon with 6 people?"
 - "What does Acuity Scheduling cost for 20 people?"
 - "Put Acuity Scheduling and Booksy beside each other for 5 people."
-- "Which prices changed lately?"
 
 ## Tools
 
-| Tool | What it does | Changes something |
-| --- | --- | --- |
-| `find` | Which software fits, asked in words or by kind, people, budget and what it must do | no |
-| `cost` | What one tool costs for so many people: the plan, how the sum is made, the source | no |
-| `compare` | Two to four tools of one kind beside each other | no |
-| `tool` | All that is known of one tool, each point with its source | no |
-| `kinds` | The kinds of software that are covered, and what is compared in each | no |
-| `changed` | Prices, plans and features that changed since a day | no |
-| `read` | Any page of the site as plain text | no |
-| `wrong` | Reports a fact that isn't right, with the maker's page that shows it | sends a report |
-| `submit` | Hands in software that isn't there yet, by the address of its site | sends an address |
+All five only read. None of them buys, cancels or changes anything.
+
+| Tool | What it does |
+| --- | --- |
+| `find_software` | Up to three tools that fit a need, a number of people and a budget, with what each lacks |
+| `get_software_cost` | What one named tool costs for so many people: the plan, how the sum is made, the source |
+| `compare_software` | Two to four named tools of one kind beside each other |
+| `get_software_details` | Who one tool is for, who should not take it, its limits and its plans, each with its source |
+| `list_software_kinds` | The kinds of software that are covered, and what is compared in each |
 
 ## Good to know
 
