@@ -105,6 +105,10 @@ All five only read. None of them buys, cancels or changes anything.
 | `get_software_details` | Who one tool is for, who should not take it, its limits and its plans, each with its source |
 | `list_software_kinds` | The kinds of software that are covered, and what is compared in each |
 
+## What leaves your computer
+
+The plugin files here (`plugin.json`, `mcp.json` and the skill) are settings and text. They run no code of their own, keep no data and need no key. When an assistant uses a tool, its question goes to https://skiptherest.com over HTTPS: the words, the names of tools, the number of people and the budget. Nothing else from your computer is sent. Leave names and other private details out of the question. What Skip The Rest keeps stands on its [privacy page](https://skiptherest.com/privacy).
+
 ## Good to know
 
 - "Not found" means that the maker's own pages don't say it. It isn't a no: ask the maker to be sure.
@@ -121,6 +125,10 @@ curl "https://skiptherest.com/api/cost?tool=acuity-scheduling&people=20"
 ```
 
 The OpenAPI file: https://skiptherest.com/api/openapi.json
+
+## For Dify
+
+The folder [`dify`](dify) has the source of a small plugin with three tools for apps built in Dify: find software, what it costs for so many people, and two to four tools beside each other. It asks the same API.
 
 ## Questions, or something wrong
 
