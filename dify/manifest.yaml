@@ -1,0 +1,39 @@
+version: 0.1.0
+type: plugin
+author: launchyay
+name: skip_the_rest
+repo: https://github.com/LaunchYay/skip-the-rest-mcp
+label:
+  en_US: Skip The Rest
+description:
+  en_US: Find software for a small team and what it costs for your number of people, with the maker's own page and the day each price was seen.
+icon: icon.png
+tags:
+  - business
+  - search
+  - productivity
+created_at: 2026-12-28T20:00:00.000000+00:00
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/skip_the_rest.yaml
+meta:
+  version: 0.0.1
+  minimum_dify_version: 1.10.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+network:
+  domains:
+    - skiptherest.com
+privacy: PRIVACY.md
+contact: hello@skiptherest.com
+verified: false
