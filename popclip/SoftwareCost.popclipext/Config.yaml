@@ -1,0 +1,21 @@
+popclipVersion: 5155
+identifier: com.skiptherest.popclip.software-cost
+name: Software Cost
+description: See what a software tool costs a month for your team, with prices from Skip The Rest.
+keywords: price pricing saas subscription app tool compare team budget
+icon: iconify:tabler:receipt
+app:
+  name: Skip The Rest
+  link: https://skiptherest.com
+entitlements: [network]
+options:
+  - identifier: people
+    type: string
+    label: People who use it
+    description: How many people on your team use the tool. A whole number from 1 up.
+    defaultValue: "5"
+actions:
+  - title: What does it cost?
+    # a name is short and stands on one line
+    regex: ^\s*[^\n\r]{2,40}\s*$
+    javaScriptFile: action.js
