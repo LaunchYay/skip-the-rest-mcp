@@ -132,3 +132,7 @@ Open an issue here, or write to hello@skiptherest.com. [Terms](https://skipthere
 ## Licence
 
 The files in this repository are under the MIT licence. The licence doesn't cover the service itself.
+
+## Listed on
+
+[![NoLogin Verified](https://nologin.tools/badges/flat.svg)](https://nologin.tools/badge/skiptherest-com "Verified by NoLoginTools.org")
