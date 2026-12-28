@@ -1,0 +1,19 @@
+identity:
+  author: launchyay
+  name: skip_the_rest
+  label:
+    en_US: Skip The Rest
+  description:
+    en_US: Find software for a small team and what it costs for your number of people.
+  icon: icon.png
+  tags:
+    - business
+    - search
+    - productivity
+tools:
+  - tools/find_software.yaml
+  - tools/software_cost.yaml
+  - tools/compare_software.yaml
+extra:
+  python:
+    source: provider/skip_the_rest.py
