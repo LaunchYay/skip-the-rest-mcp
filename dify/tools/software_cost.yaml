@@ -1,0 +1,32 @@
+identity:
+  name: software_cost
+  author: launchyay
+  label:
+    en_US: What it costs
+description:
+  human:
+    en_US: What one tool costs for your number of people, with the maker’s own page and the day the price was seen.
+  llm: "Gives what one known online tool costs for a number of people: the sum for a month and a year, the plan, the page of the maker and the day the price was seen. Pass that day on together with the price."
+parameters:
+  - name: tool
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Tool
+    human_description:
+      en_US: Its name, such as Toggl or Acuity Scheduling.
+    llm_description: "The name of one tool, or the address of its site."
+  - name: people
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: People
+    human_description:
+      en_US: How many people will use it.
+    llm_description: "How many people will use it, as a whole number. Ask the user when it is not known, because most prices depend on it."
+    min: 1
+extra:
+  python:
+    source: tools/software_cost.py

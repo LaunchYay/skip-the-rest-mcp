@@ -1,0 +1,32 @@
+identity:
+  name: compare_software
+  author: launchyay
+  label:
+    en_US: Compare tools
+description:
+  human:
+    en_US: Two to four tools beside each other, with what each costs for your number of people.
+  llm: "Puts two to four known online tools of one kind beside each other for a number of people, with the cost of each, the page of the maker and the day the price was seen."
+parameters:
+  - name: tools
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Tools
+    human_description:
+      en_US: Two to four names, separated by commas, such as Toggl, Clockify.
+    llm_description: "Two to four tool names of the same kind of software, separated by commas."
+  - name: people
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: People
+    human_description:
+      en_US: How many people will use it.
+    llm_description: "How many people will use it, as a whole number. Ask the user when it is not known, because most prices depend on it."
+    min: 1
+extra:
+  python:
+    source: tools/compare_software.py

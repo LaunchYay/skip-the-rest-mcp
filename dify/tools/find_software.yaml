@@ -1,0 +1,32 @@
+identity:
+  name: find_software
+  author: launchyay
+  label:
+    en_US: Find software
+description:
+  human:
+    en_US: Say what you need and see the few tools that fit, with what each costs for your number of people.
+  llm: "Finds online software for a kind of work, a number of people and a budget, for questions such as which tool to use for invoices or bookings. Returns the few that fit, what each costs for that many people, the page of the maker and the day the price was seen. Pass that day on together with a price."
+parameters:
+  - name: words
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: What you need
+    human_description:
+      en_US: In your own words, such as time tracking for a cleaning firm under $30 a month.
+    llm_description: "What the user needs, in plain words, with the budget and the kind of firm when known."
+  - name: people
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: People
+    human_description:
+      en_US: How many people will use it.
+    llm_description: "How many people will use it, as a whole number. Ask the user when it is not known, because most prices depend on it."
+    min: 1
+extra:
+  python:
+    source: tools/find_software.py
