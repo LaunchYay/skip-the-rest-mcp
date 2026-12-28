@@ -12,7 +12,13 @@ Find software for a small team, and what it costs for your number of people.
 1. Install the plugin from the Dify Marketplace.
 2. Add its tools to an Agent, a Chatflow or a Workflow.
 
-There is no key and no account.
+## Required APIs and credentials
+
+The plugin asks the public API of Skip The Rest. It needs no API key, no credentials and no account.
+
+## Connection requirements
+
+Your Dify needs to reach https://skiptherest.com over HTTPS. Nothing else. For many questions at once, wait a moment between them.
 
 ## Tools
 
@@ -35,6 +41,5 @@ Things to ask an agent that has them:
 - A price is in the money that its maker asks. It isn't converted.
 - A price can be some days old. The day stands beside it; the maker's page counts.
 - When nothing was found on a maker's site, that isn't a no. Ask the maker to be sure.
-- Your Dify needs to reach https://skiptherest.com. For many questions at once, wait a moment between them.
 
 Something wrong or missing? Open an issue at https://github.com/LaunchYay/skip-the-rest-mcp/issues.
