@@ -16,7 +16,7 @@ jobs:
         include:
           - {name: strands, packages: strands-agents mcp}
           - {name: langchain, packages: langchain langchain-mcp-adapters}
-          - {name: adk, packages: google-adk}
+          - {name: adk, packages: '"google-adk[mcp]"'}
           - {name: pydantic, packages: pydantic-ai}
           - {name: openai, packages: openai-agents}
     steps:
