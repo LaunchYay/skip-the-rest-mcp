@@ -35,3 +35,21 @@ jobs:
           python-version: '3.13'
       - run: pip install -q pytest ./frameworks/microsoft_agent_framework && pip list 2>/dev/null | grep -i agent-framework
       - run: cd frameworks/microsoft_agent_framework/tests && pytest -q
+  ai_sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: cd frameworks/ai_sdk && npm install --no-audit --no-fund && npm ls ai && npm test
+  openclaw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: npm install -g openclaw --no-audit --no-fund && openclaw --version
+      - run: openclaw plugins install . && openclaw plugins list
+      - run: openclaw plugins inspect skip-the-rest || true
