@@ -1,4 +1,4 @@
-"""Skip The Rest in an agent of Google's ADK. pip install google-adk, then: adk web"""
+"""Skip The Rest in an agent of Google's ADK. pip install "google-adk[mcp]", then: adk web"""
 from google.adk.agents import LlmAgent
 from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
 
