@@ -15,9 +15,9 @@ jobs:
       matrix:
         include:
           - {name: strands, packages: strands-agents mcp}
-          - {name: langchain, packages: langchain langchain-mcp-adapters}
-          - {name: adk, packages: '"google-adk[mcp]"'}
-          - {name: pydantic, packages: pydantic-ai}
+          - {name: langchain, packages: langchain langchain-mcp-adapters langchain-openai, file: langchain_agent.py}
+          - {name: adk, packages: '"google-adk[mcp]"', file: google_adk/agent.py}
+          - {name: pydantic, packages: pydantic-ai, file: pydantic_ai_agent.py}
           - {name: openai, packages: openai-agents}
     steps:
       - uses: actions/checkout@v5
@@ -26,6 +26,9 @@ jobs:
           python-version: '3.13'
       - run: pip install -q ${{ matrix.packages }} && pip list 2>/dev/null | grep -iE "^(strands|mcp|langchain|google-adk|pydantic-ai|openai-agents)"
       - run: cd frameworks && python check.py ${{ matrix.name }}
+      - name: the whole file alone in an empty folder, with a stand-in for the model
+        if: matrix.file
+        run: cd frameworks && python stand_in.py ${{ matrix.file }}
   microsoft_agent_framework:
     runs-on: ubuntu-latest
     steps:
