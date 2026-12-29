@@ -64,6 +64,8 @@ gemini mcp add --transport http skip-the-rest https://skiptherest.com/mcp
 }
 ```
 
+There is also an extension with two commands, *What does a tool cost for your team?* and *Which tool fits your team?*. It stands in [Open VSX](https://open-vsx.org/extension/skiptherest/skip-the-rest), the store of the editors made from VS Code; its code is in [vscode](vscode).
+
 **Cline** (`cline_mcp_settings.json`)
 
 ```json
