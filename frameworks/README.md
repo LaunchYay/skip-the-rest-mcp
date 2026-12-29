@@ -12,8 +12,8 @@ Skip The Rest is a remote MCP server without an account or a key, so every frame
 | [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) | [a small package](microsoft_agent_framework): three tools and a middleware that keeps the sources | see its readme |
 | [AI SDK](https://ai-sdk.dev) (TypeScript) | [a small package](ai_sdk): three tools, no MCP client needed | see its readme |
 
-You bring the model, with its own key.
+You bring the model, with its own key. In the examples for LangChain, Google ADK and Pydantic AI its name stands in one line, `MODEL`: fill it in there, or set the environment variable `MODEL`.
 
-[check.py](check.py) opens the connection of each example and asks one real question without a model: `python check.py strands`. A workflow does that on every change and once a month, with the newest version of each framework.
+[check.py](check.py) opens the connection of each example and asks one real question without a model: `python check.py strands`. A workflow does that on every change and once a month, with the newest version of each framework. There, [stand_in.py](stand_in.py) also starts those three files whole, each alone in an empty folder, with a stand-in for the model.
 
 Good to know for the instruction of your agent: every price in an answer comes with the maker's page and the day it was last seen there. Tell your agent to pass both on.
