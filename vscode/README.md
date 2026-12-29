@@ -19,7 +19,13 @@ In VS Code the extension also offers the server of [Skip The Rest](https://skipt
 
 - A price is in the money that its maker asks. It isn't converted.
 - When something wasn't found on the maker's site, that isn't a no. Ask the maker to be sure.
-- What is sent to skiptherest.com: the words you type and the number of people, only when you ask. Nothing from your files. [Privacy](https://skiptherest.com/privacy)
+- The answers come from skiptherest.com, so there is no use without a connection.
+
+## What is sent, and how long it is kept
+
+Only when you run a command: the words you type and the number of people, to skiptherest.com, to answer you. Nothing from your files, and nothing that shows who you are. Your words are kept for 30 days, with email addresses and long numbers taken out. What was understood from them stays, such as "invoicing, six people". Makers see only totals, never your words.
+
+When the agent in your editor asks through the server, your words aren't kept: the kind of software and the number of people are counted. The whole of it: https://skiptherest.com/privacy
 
 Both commands take arguments, for a keybinding of your own:
 
