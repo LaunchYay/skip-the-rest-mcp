@@ -1,0 +1,28 @@
+name: examples for agent frameworks
+on:
+  push:
+    paths: ['frameworks/**', '.github/workflows/examples.yml']
+  schedule:
+    - cron: '17 5 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: strands, packages: strands-agents mcp}
+          - {name: langchain, packages: langchain langchain-mcp-adapters}
+          - {name: adk, packages: google-adk}
+          - {name: pydantic, packages: pydantic-ai}
+          - {name: openai, packages: openai-agents}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install -q ${{ matrix.packages }} && pip list 2>/dev/null | grep -iE "^(strands|mcp|langchain|google-adk|pydantic-ai|openai-agents)"
+      - run: cd frameworks && python check.py ${{ matrix.name }}
