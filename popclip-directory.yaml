@@ -1,2 +1,2 @@
 include: "popclip/*.popclipext"
-versionPrefix: popclip-
+versionPrefix: v
