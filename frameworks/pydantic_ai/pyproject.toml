@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydantic-ai-skip-the-rest"
+version = "0.1.0"
+description = "Pydantic AI capability: what online software costs for a team, which tool fits, and how two to four compare. Each price with the maker's page and the day it was seen."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Skip The Rest" }]
+keywords = ["pydantic-ai", "capability", "toolset", "software comparison", "pricing"]
+classifiers = ["Programming Language :: Python :: 3", "Intended Audience :: Developers", "Topic :: Office/Business"]
+dependencies = ["pydantic-ai-slim>=2.0", "httpx>=0.27"]
+
+[project.urls]
+Homepage = "https://skiptherest.com"
+Documentation = "https://skiptherest.com/api"
+Source = "https://github.com/LaunchYay/skip-the-rest-mcp/tree/main/frameworks/pydantic_ai"
+Issues = "https://github.com/LaunchYay/skip-the-rest-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pydantic_ai_skip_the_rest"]
+
+[tool.pytest.ini_options]
+markers = ["live: asks the real server"]
+
+[tool.hatch.build.targets.sdist]
+include = ["pydantic_ai_skip_the_rest", "tests", "README.md", "LICENSE"]
