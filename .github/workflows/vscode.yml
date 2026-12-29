@@ -1,0 +1,38 @@
+name: extension for VS Code
+on:
+  push:
+    paths: ['vscode/**', '.github/workflows/vscode.yml']
+  schedule:
+    - cron: '41 5 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        editor: ['stable', '1.90.0']
+    defaults:
+      run:
+        working-directory: vscode
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npx --yes @vscode/vsce package --no-dependencies --out skip-the-rest.vsix && npx --yes @vscode/vsce ls
+      - run: sudo apt-get install -y -q imagemagick xvfb >/dev/null && npm install --no-save --no-audit --no-fund @vscode/test-electron && mkdir -p /tmp/shots
+      - run: xvfb-run -a -s '-screen 0 1280x900x24' node test/run.js
+        env:
+          EDITOR_VERSION: ${{ matrix.editor }}
+          SHOTS: /tmp/shots
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: vscode-${{ matrix.editor }}
+          path: |
+            vscode/skip-the-rest.vsix
+            /tmp/shots
