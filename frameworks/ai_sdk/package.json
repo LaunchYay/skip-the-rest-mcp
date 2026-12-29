@@ -1,0 +1,19 @@
+{
+  "name": "skip-the-rest-ai-sdk",
+  "version": "0.1.0",
+  "description": "What software costs for a team, as tools for the AI SDK: each price with the maker's page and the day it was seen",
+  "type": "module",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts"],
+  "sideEffects": false,
+  "scripts": { "test": "node --test" },
+  "keywords": ["ai", "ai-sdk", "tools", "software", "pricing", "small teams"],
+  "homepage": "https://skiptherest.com/api",
+  "repository": { "type": "git", "url": "git+https://github.com/LaunchYay/skip-the-rest-mcp.git", "directory": "frameworks/ai_sdk" },
+  "author": "Skip The Rest (https://skiptherest.com)",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "peerDependencies": { "ai": ">=7", "zod": "^3.25.76 || ^4.1.8" },
+  "devDependencies": { "ai": "latest", "typescript": "^5.9.0", "zod": "^4.1.8" }
+}
