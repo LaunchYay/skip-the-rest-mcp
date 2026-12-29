@@ -51,6 +51,6 @@ jobs:
         with:
           node-version: '24'
       - run: npm install -g openclaw --no-audit --no-fund && openclaw --version
-      - run: openclaw plugins install . --force && openclaw plugins list --json | grep -i -A25 skip-the-rest
+      - run: openclaw plugins install . --force --accept-capabilities && openclaw plugins list --json | grep -i -A25 skip-the-rest
       - run: openclaw plugins inspect skip-the-rest
-      - run: openclaw plugins uninstall skip-the-rest --force; openclaw plugins install git:github.com/LaunchYay/skip-the-rest-mcp --force && openclaw plugins inspect skip-the-rest
+      - run: openclaw plugins uninstall skip-the-rest --force; openclaw plugins install git:github.com/LaunchYay/skip-the-rest-mcp --force --accept-capabilities && openclaw plugins inspect skip-the-rest
