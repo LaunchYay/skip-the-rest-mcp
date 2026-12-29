@@ -141,3 +141,5 @@ The files in this repository are under the MIT licence. The licence doesn't cove
 ## Listed on
 
 [![NoLogin Verified](https://nologin.tools/badges/flat.svg)](https://nologin.tools/badge/skiptherest-com "Verified by NoLoginTools.org")
+
+[Claude Code Marketplace](https://www.claudemarketplace.net/mcp/skip-the-rest), [OpenClaw Directory](https://openclawdir.com/plugins/skip-the-rest-5i0nzn)
