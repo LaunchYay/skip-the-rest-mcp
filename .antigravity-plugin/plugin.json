@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "skip-the-rest",
+  "displayName": "Skip The Rest",
+  "version": "1.0.0",
+  "description": "Find which online software fits a small team and what it costs for that many people, with the maker's own page behind each price.",
+  "logo": "icon.png",
+  "suggestedPrompts": [
+    "Which booking tools fit a team of 6, and what would each one cost us?",
+    "What does Calendly cost for 7 people, and where does that price stand?",
+    "Put Toggl, Clockify and Harvest beside each other for 12 people"
+  ],
+  "author": {
+    "name": "Skip The Rest",
+    "url": "https://skiptherest.com"
+  },
+  "homepage": "https://skiptherest.com/api",
+  "repository": "https://github.com/LaunchYay/skip-the-rest-mcp",
+  "license": "MIT",
+  "keywords": ["software", "pricing", "comparison", "small teams", "mcp"]
+}
