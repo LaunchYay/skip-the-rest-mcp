@@ -15,6 +15,8 @@ docker run --rm ghcr.io/launchyay/skip-the-rest compare acuity-scheduling booksy
 docker run --rm ghcr.io/launchyay/skip-the-rest kinds
 ```
 
+A recording of it at work: https://asciinema.org/a/1277418
+
 `-n` is the number of people. `--json` after any command prints the whole answer for a script:
 
 ```sh
