@@ -1,0 +1,20 @@
+name: antigravity plugin
+on:
+  push:
+    paths: ['.antigravity-plugin/**', 'mcp_config.json', 'skills/**', 'icon.png', '.github/workflows/antigravity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          export PATH="$HOME/.local/bin:$HOME/.antigravity/bin:$PATH"
+          agy --version
+          agy plugin validate .
+          # nothing but the files meant for other tools may be named
+          agy plugin validate --json . | tee report.json | jq -e '.manifest as $m | [.findings[] | select(.severity == "error" or (.severity == "warning" and .file != ".mcp.json" and .file != "mcp.json" and (.file != "plugin.json" or $m == "plugin.json")))] | length == 0'
+          agy plugin install . && agy plugin list
