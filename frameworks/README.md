@@ -9,6 +9,7 @@ Skip The Rest is a remote MCP server without an account or a key, so every frame
 | [Google ADK](https://adk.dev) | [google_adk/agent.py](google_adk/agent.py) | `pip install "google-adk[mcp]"` |
 | [Pydantic AI](https://ai.pydantic.dev) | [pydantic_ai_agent.py](pydantic_ai_agent.py) | `pip install pydantic-ai` |
 | [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | [openai_agents.py](openai_agents.py) | `pip install openai-agents` |
+| [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) | [a small package](microsoft_agent_framework): three tools and a middleware that keeps the sources | see its readme |
 
 You bring the model, with its own key.
 
