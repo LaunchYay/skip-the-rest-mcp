@@ -1,0 +1,17 @@
+# In your own agent
+
+Skip The Rest is a remote MCP server without an account or a key, so every framework that takes a remote server can use it by its address: `https://skiptherest.com/mcp`. Your agent gets five tools, and all of them only read.
+
+| Framework | File | Install |
+| --- | --- | --- |
+| [Strands Agents](https://strandsagents.com) | [strands_agents.py](strands_agents.py) | `pip install strands-agents mcp` |
+| [LangChain](https://docs.langchain.com) | [langchain_agent.py](langchain_agent.py) | `pip install langchain langchain-mcp-adapters` |
+| [Google ADK](https://adk.dev) | [google_adk/agent.py](google_adk/agent.py) | `pip install google-adk` |
+| [Pydantic AI](https://ai.pydantic.dev) | [pydantic_ai_agent.py](pydantic_ai_agent.py) | `pip install pydantic-ai` |
+| [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | [openai_agents.py](openai_agents.py) | `pip install openai-agents` |
+
+You bring the model, with its own key.
+
+[check.py](check.py) opens the connection of each example and asks one real question without a model: `python check.py strands`. A workflow does that on every change and once a month, with the newest version of each framework.
+
+Good to know for the instruction of your agent: every price in an answer comes with the maker's page and the day it was last seen there. Tell your agent to pass both on.
