@@ -1,0 +1,31 @@
+{
+  "name": "skip-the-rest",
+  "displayName": "Skip The Rest: what software costs your team",
+  "description": "Ask what an online tool costs for so many people, or which one fits, with the maker's page behind each price. Adds the same answers to your editor's agent.",
+  "version": "0.1.0",
+  "publisher": "skiptherest",
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://skiptherest.com/api",
+  "repository": { "type": "git", "url": "https://github.com/LaunchYay/skip-the-rest-mcp.git", "directory": "vscode" },
+  "bugs": { "url": "https://github.com/LaunchYay/skip-the-rest-mcp/issues" },
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other", "AI"],
+  "keywords": ["software comparison", "software finder", "pricing", "small teams", "mcp"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "contributes": {
+    "commands": [
+      { "command": "skipTheRest.cost", "title": "What does a tool cost for your team?", "category": "Skip The Rest" },
+      { "command": "skipTheRest.find", "title": "Which tool fits your team?", "category": "Skip The Rest" }
+    ],
+    "mcpServerDefinitionProviders": [
+      { "id": "skipTheRest.server", "label": "Skip The Rest" }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/core.test.js",
+    "test:editor": "node test/run.js"
+  }
+}
