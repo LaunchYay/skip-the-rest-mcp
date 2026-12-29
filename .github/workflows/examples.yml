@@ -26,3 +26,12 @@ jobs:
           python-version: '3.13'
       - run: pip install -q ${{ matrix.packages }} && pip list 2>/dev/null | grep -iE "^(strands|mcp|langchain|google-adk|pydantic-ai|openai-agents)"
       - run: cd frameworks && python check.py ${{ matrix.name }}
+  microsoft_agent_framework:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install -q pytest ./frameworks/microsoft_agent_framework && pip list 2>/dev/null | grep -i agent-framework
+      - run: cd frameworks/microsoft_agent_framework/tests && pytest -q
