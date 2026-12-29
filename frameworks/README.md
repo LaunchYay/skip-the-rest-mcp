@@ -6,7 +6,7 @@ Skip The Rest is a remote MCP server without an account or a key, so every frame
 | --- | --- | --- |
 | [Strands Agents](https://strandsagents.com) | [strands_agents.py](strands_agents.py) | `pip install strands-agents mcp` |
 | [LangChain](https://docs.langchain.com) | [langchain_agent.py](langchain_agent.py) | `pip install langchain langchain-mcp-adapters` |
-| [Google ADK](https://adk.dev) | [google_adk/agent.py](google_adk/agent.py) | `pip install google-adk` |
+| [Google ADK](https://adk.dev) | [google_adk/agent.py](google_adk/agent.py) | `pip install "google-adk[mcp]"` |
 | [Pydantic AI](https://ai.pydantic.dev) | [pydantic_ai_agent.py](pydantic_ai_agent.py) | `pip install pydantic-ai` |
 | [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | [openai_agents.py](openai_agents.py) | `pip install openai-agents` |
 
