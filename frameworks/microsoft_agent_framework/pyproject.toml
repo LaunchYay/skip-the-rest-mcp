@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Function tools and a middleware for Microsoft Agent Framework: what software costs for a team, with the source and the day of each price."
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Skip The Rest" }]
 keywords = ["agent-framework", "software", "pricing", "tools", "middleware"]
@@ -16,8 +17,9 @@ dependencies = ["agent-framework-core>=1.0,<2", "httpx>=0.27"]
 [project.urls]
 Homepage = "https://skiptherest.com"
 Documentation = "https://skiptherest.com/api"
-Source = "https://github.com/LaunchYay/skip-the-rest-mcp/tree/main/frameworks/microsoft_agent_framework"
-Issues = "https://github.com/LaunchYay/skip-the-rest-mcp/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["agent_framework_skip_the_rest"]
+
+[tool.hatch.build.targets.sdist]
+include = ["agent_framework_skip_the_rest", "tests", "README.md", "LICENSE"]

@@ -3,21 +3,42 @@
 What software costs for a team, in [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) for Python: three function tools, and a middleware that keeps the source of each price. Made by [Skip The Rest](https://skiptherest.com), and not by Microsoft.
 
 ```sh
-pip install "agent-framework-skip-the-rest @ git+https://github.com/LaunchYay/skip-the-rest-mcp#subdirectory=frameworks/microsoft_agent_framework"
+pip install agent-framework-skip-the-rest agent-framework-openai
 ```
+
+Paste this into a new file, fill in your model and set your key:
 
 ```python
+"""Skip The Rest in Microsoft Agent Framework. Start: python example.py
+
+pip install agent-framework-skip-the-rest agent-framework-openai
+Your key goes in the environment variable OPENAI_API_KEY."""
+import asyncio
+import os
+
 from agent_framework import Agent
+from agent_framework.openai import OpenAIChatClient
 from agent_framework_skip_the_rest import PriceSources, software_tools
 
-prices = PriceSources(max_age_days=30)
-agent = Agent(client=client, tools=software_tools(), middleware=[prices])   # client: any chat client of yours
+MODEL = os.getenv("MODEL", "your-model")  # fill in yours
 
-answer = await agent.run("What does Acuity Scheduling cost for 20 people?")
-print(answer.text)
-for s in prices.sources:
-    print(s.tool, s.words, s.page, s.seen)
+
+async def ask(question):
+    prices = PriceSources(max_age_days=30)
+    client = OpenAIChatClient(model=MODEL)  # or any other chat client of the framework
+    agent = Agent(client=client, tools=software_tools(), middleware=[prices])
+    answer = await agent.run(question)
+    return answer.text, prices.sources
+
+
+if __name__ == "__main__":
+    text, sources = asyncio.run(ask("What does Acuity Scheduling cost for 20 people?"))
+    print(text)
+    for s in sources:
+        print(s.tool, s.words, s.page, s.seen)
 ```
+
+The second package is the client for the model. Another chat client of the framework goes in its place, with its own package.
 
 ## The tools
 
@@ -44,4 +65,4 @@ Other tools of your agent pass untouched.
 
 The tests in `tests/` run a real agent with a stand-in for the model against the live API: `pip install pytest . && pytest`.
 
-Something wrong? [Open an issue](https://github.com/LaunchYay/skip-the-rest-mcp/issues/new). MIT licence.
+Something wrong? Write to hello@skiptherest.com. MIT licence.
