@@ -36,8 +36,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - run: pip install -q pytest ./frameworks/microsoft_agent_framework && pip list 2>/dev/null | grep -i agent-framework
-      - run: cd frameworks/microsoft_agent_framework/tests && pytest -q
+      - name: the install line of the readme, from PyPI
+        run: pip install agent-framework-skip-the-rest agent-framework-openai && pip list 2>/dev/null | grep -i agent-framework
+      - name: the whole example alone in an empty folder, with a stand-in for the model
+        run: cd frameworks && python stand_in.py microsoft_agent_framework/example.py
+      - run: pip install -q pytest && cd frameworks/microsoft_agent_framework/tests && pytest -q
+      - name: the same tests on the code in this folder
+        run: pip install -q --force-reinstall --no-deps ./frameworks/microsoft_agent_framework && cd frameworks/microsoft_agent_framework/tests && pytest -q
   ai_sdk:
     runs-on: ubuntu-latest
     steps:
