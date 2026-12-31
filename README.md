@@ -107,6 +107,16 @@ All five only read. None of them buys, cancels or changes anything.
 | `get_software_details` | Who one tool is for, who should not take it, its limits and its plans, each with its source |
 | `list_software_kinds` | The kinds of software that are covered, and what is compared in each |
 
+## Without the service
+
+[`prices-2026-12`](prices-2026-12) holds a dated copy of the prices: what 184 tools cost a team of 1, 5, 10, 25 and 50 people, read in December 2026, each with the maker's page and the day it was seen there. A small script answers from that file with no network at all:
+
+```sh
+python3 prices-2026-12/cost.py Calendly 10
+```
+
+The file isn't updated. The prices of today stand at https://skiptherest.com/guides/free-plans.
+
 ## What leaves your computer
 
 The plugin files here (`plugin.json`, `mcp.json` and the skill) are settings and text. They run no code of their own, keep no data and need no key. When an assistant uses a tool, its question goes to https://skiptherest.com over HTTPS: the words, the names of tools, the number of people and the budget. Nothing else from your computer is sent. Leave names and other private details out of the question. What Skip The Rest keeps stands on its [privacy page](https://skiptherest.com/privacy).
