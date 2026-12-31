@@ -19,7 +19,7 @@ jobs:
           - {name: adk, packages: '"google-adk[mcp]"', file: google_adk/agent.py}
           - {name: pydantic, packages: pydantic-ai, file: pydantic_ai_agent.py}
           - {name: openai, packages: openai-agents}
-          - {name: haystack, packages: haystack-ai mcp-haystack}
+          - {name: haystack, packages: haystack-ai mcp-haystack, file: haystack_agent.py}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -27,9 +27,6 @@ jobs:
           python-version: '3.13'
       - run: pip install -q ${{ matrix.packages }} && pip list 2>/dev/null | grep -iE "^(strands|mcp|langchain|google-adk|pydantic-ai|openai-agents|haystack|mcp-haystack)"
       - run: cd frameworks && python check.py ${{ matrix.name }}
-      - name: the whole example, with a stand-in for the model
-        if: matrix.name == 'haystack'
-        run: python frameworks/stand_in.py frameworks/haystack_agent.py
       - name: the whole file alone in an empty folder, with a stand-in for the model
         if: matrix.file
         run: cd frameworks && python stand_in.py ${{ matrix.file }}
