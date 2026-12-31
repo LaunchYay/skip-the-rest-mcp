@@ -40,6 +40,15 @@ async def openai():
         return sorted(t.name for t in await s.list_tools()), str(await s.call_tool("get_software_cost", ASK))
 
 
+def haystack():
+    from haystack_agent import skip_the_rest
+    try:
+        tools = {t.name: t for t in skip_the_rest}
+        return sorted(tools), str(tools["get_software_cost"].invoke(**ASK))
+    finally:
+        skip_the_rest.close()
+
+
 f = globals()[sys.argv[1]]
 names, answer = asyncio.run(f()) if inspect.iscoroutinefunction(f) else f()
 print(names)

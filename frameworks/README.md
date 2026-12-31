@@ -8,6 +8,7 @@ Skip The Rest is a remote MCP server without an account or a key, so every frame
 | [LangChain](https://docs.langchain.com) | [langchain_agent.py](langchain_agent.py) | `pip install langchain langchain-mcp-adapters` |
 | [Google ADK](https://adk.dev) | [google_adk/agent.py](google_adk/agent.py) | `pip install "google-adk[mcp]"` |
 | [Pydantic AI](https://ai.pydantic.dev) | [pydantic_ai_agent.py](pydantic_ai_agent.py) | `pip install pydantic-ai` |
+| [Haystack](https://haystack.deepset.ai) | [haystack_agent.py](haystack_agent.py) | `pip install haystack-ai mcp-haystack` |
 | [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | [openai_agents.py](openai_agents.py) | `pip install openai-agents` |
 | [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) | [example.py](microsoft_agent_framework/example.py) with [a small package](microsoft_agent_framework): three tools and a middleware that keeps the sources | `pip install agent-framework-skip-the-rest agent-framework-openai` |
 | [AI SDK](https://ai-sdk.dev) (TypeScript) | [a small package](ai_sdk): three tools, no MCP client needed | see its readme |

@@ -74,7 +74,7 @@ def main(file):
     here = f"http://127.0.0.1:{web.server_port}"
     text = Path(file).read_text()
     adk = "root_agent" in text
-    env = {**os.environ, "MODEL": f"gemini-{NAME}" if adk else NAME if "OpenAIChatClient" in text else f"openai:{NAME}",
+    env = {**os.environ, "MODEL": f"gemini-{NAME}" if adk else NAME if re.search("OpenAIChat(Client|Generator)", text) else f"openai:{NAME}",
            "OPENAI_API_KEY": "none", "OPENAI_BASE_URL": f"{here}/v1",
            "GOOGLE_API_KEY": "none", "GOOGLE_GEMINI_BASE_URL": here}
     with tempfile.TemporaryDirectory() as empty:
