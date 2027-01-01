@@ -153,3 +153,5 @@ The files in this repository are under the MIT licence. The licence doesn't cove
 ## Listed on
 
 [Claude Code Marketplace](https://www.claudemarketplace.net/mcp/skip-the-rest), [OpenClaw Directory](https://openclawdir.com/plugins/skip-the-rest-5i0nzn)
+
+[![Featured on LaunchIndex](https://launchindex.io/badge/skip-the-rest.svg)](https://launchindex.io/tool/skip-the-rest)
